@@ -127,13 +127,13 @@ def get_track_titles(track_ids, access_token, delay=0.1):
         
         if response.status_code != 200:
             print(f"Failed to get title for {track_id}: {response.status_code}")
-            titles.append(None)  # or skip / handle as you prefer
+            titles.append(None)
             continue
         
         data = response.json()
         titles.append(data.get("name", "Unknown Title"))
         
         if delay > 0:
-            sleep(delay)  # be gentle to API rate limits
+            sleep(delay)  #API rate limits
 
     return titles
